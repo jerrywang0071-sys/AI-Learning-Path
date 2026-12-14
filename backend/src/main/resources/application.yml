@@ -1,0 +1,94 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: knowledge-path-api
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/knowledge_path?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&createDatabaseIfNotExist=true}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+  data:
+    redis:
+      repositories:
+        enabled: false
+      host: ${SPRING_REDIS_HOST:localhost}
+      port: ${SPRING_REDIS_PORT:6379}
+      timeout: 2s
+  rabbitmq:
+    host: ${SPRING_RABBITMQ_HOST:localhost}
+    port: ${SPRING_RABBITMQ_PORT:5672}
+    username: ${SPRING_RABBITMQ_USERNAME:}
+    password: ${SPRING_RABBITMQ_PASSWORD:}
+  servlet:
+    multipart:
+      max-file-size: 8MB
+      max-request-size: 10MB
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+logging:
+  file:
+    name: ${APP_LOG_FILE:../Log/backend.log}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui
+
+app:
+  cors:
+    allowed-origins: ${APP_CORS_ALLOWED_ORIGINS:http://localhost,http://127.0.0.1,http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173,http://localhost:5200,http://127.0.0.1:5200,http://localhost:8088,http://127.0.0.1:8088,https://localhost,capacitor://localhost}
+  jwt:
+    issuer: knowledge-path
+    secret: ${APP_JWT_SECRET}
+    access-token-minutes: ${APP_JWT_ACCESS_MINUTES:30}
+    refresh-token-days: ${APP_JWT_REFRESH_DAYS:14}
+  security:
+    encryption-key: ${APP_ENCRYPTION_KEY}
+    rate-limit-enabled: ${APP_RATE_LIMIT_ENABLED:true}
+    requests-per-minute: ${APP_RATE_LIMIT_PER_MINUTE:120}
+    auth-requests-per-minute: ${APP_AUTH_RATE_LIMIT_PER_MINUTE:20}
+  ai:
+    default-provider: ${APP_AI_DEFAULT_PROVIDER:openai}
+  upload:
+    pet-dir: ${APP_PET_UPLOAD_DIR:uploads/pets}
+  resources:
+    video-search-enabled: ${APP_RESOURCE_VIDEO_SEARCH_ENABLED:true}
+    video-search-limit: ${APP_RESOURCE_VIDEO_SEARCH_LIMIT:5}
+    video-search-timeout-seconds: ${APP_RESOURCE_VIDEO_SEARCH_TIMEOUT_SECONDS:6}
+    accessibility-check-enabled: ${APP_RESOURCE_ACCESSIBILITY_CHECK_ENABLED:true}
+    wikipedia-enabled: ${APP_RESOURCE_WIKIPEDIA_ENABLED:true}
+    google-enabled: ${APP_RESOURCE_GOOGLE_ENABLED:false}
+    google-api-key: ${APP_RESOURCE_GOOGLE_API_KEY:}
+    google-cx: ${APP_RESOURCE_GOOGLE_CX:}
+    mcp-enabled: ${APP_RESOURCE_MCP_ENABLED:false}
+    mcp-endpoint: ${APP_RESOURCE_MCP_ENDPOINT:}
+    mcp-allowed-hosts: ${APP_RESOURCE_MCP_ALLOWED_HOSTS:}
+    request-timeout-seconds: ${APP_RESOURCE_REQUEST_TIMEOUT_SECONDS:6}
+    max-redirects: ${APP_RESOURCE_MAX_REDIRECTS:5}
+    max-response-bytes: ${APP_RESOURCE_MAX_RESPONSE_BYTES:1048576}
+    provider-requests-per-minute: ${APP_RESOURCE_PROVIDER_RATE_LIMIT:30}
+    transcript-verification-enabled: ${APP_RESOURCE_TRANSCRIPT_VERIFICATION_ENABLED:true}
+    transcript-check-timeout-seconds: ${APP_RESOURCE_TRANSCRIPT_CHECK_TIMEOUT_SECONDS:3}
+    transcript-max-checks-per-query: ${APP_RESOURCE_TRANSCRIPT_MAX_CHECKS_PER_QUERY:3}
+    transcript-summary-max-chars: ${APP_RESOURCE_TRANSCRIPT_SUMMARY_MAX_CHARS:12000}
+    video-summary-cache-ttl-seconds: ${APP_RESOURCE_VIDEO_SUMMARY_CACHE_TTL_SECONDS:1800}
+    video-summary-min-interval-seconds: ${APP_RESOURCE_VIDEO_SUMMARY_MIN_INTERVAL_SECONDS:60}
+    video-summary-resource-cooldown-seconds: ${APP_RESOURCE_VIDEO_SUMMARY_RESOURCE_COOLDOWN_SECONDS:300}
+    video-summary-user-quota-enabled: ${APP_RESOURCE_VIDEO_SUMMARY_USER_QUOTA_ENABLED:false}
+    video-summary-user-quota-per-day: ${APP_RESOURCE_VIDEO_SUMMARY_USER_QUOTA_PER_DAY:50}
+    resource-relevance-ai-enabled: ${APP_RESOURCE_RELEVANCE_AI_ENABLED:true}
+    resource-relevance-max-candidates-per-node: ${APP_RESOURCE_RELEVANCE_MAX_CANDIDATES_PER_NODE:6}
+    resource-relevance-budget-per-job: ${APP_RESOURCE_RELEVANCE_BUDGET_PER_JOB:30}
+    resource-relevance-timeout-seconds: ${APP_RESOURCE_RELEVANCE_TIMEOUT_SECONDS:30}

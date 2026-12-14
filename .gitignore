@@ -1,0 +1,53 @@
+# Dependencies and build outputs
+node_modules/
+dist/
+.cache/
+backend/target/
+
+# Local settings and secrets
+.env
+.env.*
+*.local.properties
+*-secrets.properties
+*.pem
+*.p12
+*.pfx
+*.jks
+*.key
+*.keystore
+.vscode/
+.idea/
+.claude/
+.wolf/
+.agents/
+.github/modernize/
+
+# Data, uploads and logs
+/backend/data/
+/data/
+uploads/
+*.mv.db
+*.trace.db
+*.lock.db
+*.sqlite
+*.sqlite3
+*.log
+*.log.*
+/Log/*
+!/Log/.gitkeep
+
+# Local working files
+/tmp/
+/temp/
+/Temp/
+/temp.zip
+/ppt_extracted/
+*.pptx
+/debug_picture/
+/hatch_pet_runs/
+/_bmad/
+/_bmad-output/
+/PROJECT_STATE*.md
+/任务*报告.md
+/docs/FIGMA_LEARNING_WORKBENCH_HANDOFF.md
+/docs/figma-learning-workbench-state.json

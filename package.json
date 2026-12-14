@@ -1,0 +1,30 @@
+{
+  "name": "knowledge-flowchat",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "init:dev": "node scripts/init-dev-secrets.mjs",
+    "dev": "vite",
+    "dev:log": "powershell -ExecutionPolicy Bypass -File scripts/run-with-log.ps1 -Name frontend-dev npm run dev",
+    "backend:dev": "cd backend && mvn \"-Dspring-boot.run.arguments=--spring.profiles.active=dev\" spring-boot:run",
+    "backend:prod": "cd backend && mvn \"-Dspring-boot.run.arguments=--spring.profiles.active=prod\" spring-boot:run",
+    "backend:dev:log": "powershell -ExecutionPolicy Bypass -File scripts/run-with-log.ps1 -Name backend-dev npm run backend:dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "preview:log": "powershell -ExecutionPolicy Bypass -File scripts/run-with-log.ps1 -Name frontend-preview npm run preview"
+  },
+  "dependencies": {
+    "jszip": "^3.10.1",
+    "lucide-react": "^0.294.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.43",
+    "@types/react-dom": "^18.2.17",
+    "@vitejs/plugin-react": "^4.7.0",
+    "vite": "^5.4.21",
+    "vite-plugin-pwa": "^1.2.0"
+  }
+}

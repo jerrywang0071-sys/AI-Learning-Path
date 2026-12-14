@@ -1,0 +1,15 @@
+server:
+  address: ${SERVER_ADDRESS:127.0.0.1}
+
+spring:
+  config:
+    import: "optional:file:./data/dev-secrets.properties"
+  cache:
+    type: simple
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:127.0.0.1}:${MYSQL_PORT:3306}/${MYSQL_DATABASE:knowledge_path}?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${MYSQL_USERNAME}
+    password: ${MYSQL_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: update

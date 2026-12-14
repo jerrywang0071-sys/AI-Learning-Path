@@ -1,0 +1,179 @@
+{
+  "profiles": [
+    {
+      "id": "senior-high-math-2",
+      "topicAliases": ["高三下册数学", "高中数学下册", "高三数学下册", "选择性必修第三册", "高中数学选择性必修第三册"],
+      "keywords": ["高三", "高中数学", "数学", "计数", "排列", "组合", "二项式", "二项分布", "超几何分布", "古典概型", "概率", "条件概率", "全概率", "随机变量", "分布列", "均值", "方差", "正态分布", "统计", "相关关系", "回归", "独立性检验", "导数", "定积分", "复数"],
+      "foundations": ["计数", "排列", "组合", "二项式", "概率", "定义", "公式", "概念", "几何意义"],
+      "advanced": ["随机变量", "均值", "方差", "正态分布", "统计", "回归", "独立性检验", "导数", "定积分", "复数", "综合", "练习", "应用"],
+      "genericTerms": ["学习", "课程", "教程", "入门", "基础", "知识", "知识点", "内容", "方法", "阶段", "资源", "视频", "公开课", "高三", "高中数学", "数学", "下册", "选择性必修", "第三册"],
+      "coverageGroups": [
+        {
+          "name": "计数原理",
+          "requiredTerms": ["分类加法计数原理", "分步乘法计数原理", "计数"],
+          "optionalTerms": ["分类", "分步"],
+          "matchScope": "nodeOnly"
+        },
+        {
+          "name": "排列组合与二项式",
+          "requiredTerms": ["排列", "组合", "二项式定理"],
+          "optionalTerms": ["组合数", "二项式系数"],
+          "matchScope": "nodeOnly"
+        },
+        {
+          "name": "条件概率与随机变量",
+          "requiredTerms": ["条件概率", "全概率公式", "随机变量", "分布列"],
+          "optionalTerms": ["独立性", "两点分布", "超几何分布"],
+          "matchScope": "nodeOnly"
+        },
+        {
+          "name": "数字特征与正态分布",
+          "requiredTerms": ["均值", "方差", "正态分布"],
+          "optionalTerms": ["期望", "标准正态分布"],
+          "matchScope": "nodeOnly"
+        },
+        {
+          "name": "统计分析与独立性检验",
+          "requiredTerms": ["相关关系", "回归", "独立性检验", "列联表"],
+          "optionalTerms": ["样本相关系数", "一元线性回归"],
+          "matchScope": "nodeOnly"
+        },
+        {
+          "name": "导数与定积分",
+          "requiredTerms": ["导数", "定积分", "微积分"],
+          "optionalTerms": ["单调性", "极值", "最值", "优化"],
+          "matchScope": "nodeOnly"
+        },
+        {
+          "name": "复数",
+          "requiredTerms": ["复数"],
+          "optionalTerms": ["代数运算", "复平面"],
+          "matchScope": "nodeOnly"
+        }
+      ],
+      "conflictGroups": [],
+      "resourceMatch": {
+        "minCoreTokenHits": 1,
+        "allowTopicFallbackWhenNodeWeak": true,
+        "excludedResourceTitleTerms": ["大学期末", "不挂科", "速成课", "考研数学", "考研高数", "考研复习", "考研课程", "考研真题", "考研基础", "考研强化", "高数上", "高数下", "期末速成", "期末不挂科"]
+      }
+    },
+    {
+      "id": "senior-high-math-review",
+      "topicAliases": ["高三数学复习", "高中数学高考复习"],
+      "keywords": ["高三", "高中数学", "数学", "函数", "导数", "三角", "数列", "不等式", "立体几何", "空间向量", "解析几何", "圆锥曲线", "概率", "统计", "复数", "高考", "综合"],
+      "foundations": ["函数", "导数", "三角", "数列", "基础", "公式", "定义"],
+      "advanced": ["综合", "压轴", "高考", "应用", "练习", "复盘", "模拟"],
+      "genericTerms": ["学习", "课程", "教程", "入门", "基础", "知识", "知识点", "内容", "方法", "阶段", "资源", "视频", "公开课", "高三", "高中数学", "数学", "高考"],
+      "coverageGroups": [
+        {
+          "name": "函数与导数",
+          "requiredTerms": ["函数", "导数", "单调性", "极值", "最值"],
+          "optionalTerms": ["零点", "切线"],
+          "matchScope": "nodeOnly"
+        },
+        {
+          "name": "三角函数与数列",
+          "requiredTerms": ["三角", "数列", "等差数列", "等比数列"],
+          "optionalTerms": ["三角恒等变换", "递推"],
+          "matchScope": "nodeOnly"
+        },
+        {
+          "name": "几何与向量",
+          "requiredTerms": ["立体几何", "空间向量", "解析几何", "圆锥曲线"],
+          "optionalTerms": ["直线", "平面", "椭圆", "双曲线", "抛物线"],
+          "matchScope": "nodeOnly"
+        },
+        {
+          "name": "概率统计与选修",
+          "requiredTerms": ["概率", "统计", "复数", "极坐标", "参数方程"],
+          "optionalTerms": ["排列组合", "随机变量"],
+          "matchScope": "nodeOnly"
+        },
+        {
+          "name": "高考综合训练",
+          "requiredTerms": ["综合", "高考", "压轴", "模拟", "错题"],
+          "optionalTerms": ["复盘", "专题"],
+          "matchScope": "nodeOnly"
+        }
+      ],
+      "conflictGroups": [],
+      "resourceMatch": {
+        "minCoreTokenHits": 1,
+        "allowTopicFallbackWhenNodeWeak": true,
+        "excludedResourceTitleTerms": ["大学期末", "不挂科", "速成课", "考研数学", "考研高数", "考研复习", "考研课程", "考研真题", "考研基础", "考研强化", "高数上", "高数下", "期末速成", "期末不挂科"]
+      }
+    },
+    {
+      "id": "advanced-math-2",
+      "topicAliases": ["高等数学下册", "高数下", "高数下册"],
+      "keywords": ["高等数学", "高数", "导数", "微分", "积分", "级数", "空间", "曲线", "曲面", "微分方程"],
+      "foundations": ["导数", "微分", "不定积分", "定积分", "基础"],
+      "advanced": ["微分方程", "级数", "空间", "曲线", "曲面", "应用"],
+      "genericTerms": ["学习", "课程", "教程", "入门", "基础", "知识", "知识点", "内容", "方法", "阶段", "资源", "视频", "公开课", "高等数学", "高数", "下册"],
+      "coverageGroups": [
+        {
+          "name": "导数应用",
+          "requiredTerms": ["导数应用", "函数单调", "中值定理", "洛必达", "泰勒"],
+          "optionalTerms": ["极值", "最值"],
+          "matchScope": "nodeOnly"
+        },
+        {
+          "name": "不定积分",
+          "requiredTerms": ["不定积分", "换元积分", "分部积分", "有理函数积分"],
+          "optionalTerms": ["原函数"],
+          "matchScope": "nodeOnly"
+        },
+        {
+          "name": "定积分",
+          "requiredTerms": ["定积分", "反常积分", "积分应用", "微积分基本定理", "牛顿莱布尼茨"],
+          "optionalTerms": ["变上限积分"],
+          "matchScope": "nodeOnly"
+        },
+        {
+          "name": "微分方程",
+          "requiredTerms": ["微分方程", "一阶微分方程", "二阶微分方程"],
+          "optionalTerms": ["高阶线性微分方程"],
+          "matchScope": "nodeOnly"
+        },
+        {
+          "name": "级数",
+          "requiredTerms": ["级数", "幂级数", "傅里叶级数"],
+          "optionalTerms": ["常数项级数"],
+          "matchScope": "nodeOnly"
+        },
+        {
+          "name": "空间解析几何",
+          "requiredTerms": ["空间解析几何", "向量", "空间曲线", "空间曲面", "平面与直线"],
+          "optionalTerms": ["空间坐标系"],
+          "matchScope": "nodeOnly"
+        }
+      ],
+      "conflictGroups": [
+        {
+          "name": "曲线曲面积分与不定积分",
+          "terms": ["曲线积分", "曲面积分"],
+          "conflicts": ["不定积分", "换元积分", "分部积分", "有理函数积分"]
+        }
+      ],
+      "resourceMatch": {
+        "minCoreTokenHits": 2,
+        "allowTopicFallbackWhenNodeWeak": true
+      }
+    },
+    {
+      "id": "derivative",
+      "topicAliases": ["高等数学导数", "高数导数", "导数"],
+      "keywords": ["导数", "函数", "极限", "微分", "求导", "切线", "单调", "极值", "应用"],
+      "foundations": ["函数", "极限", "定义", "变化率", "基础"],
+      "advanced": ["应用", "极值", "单调", "优化", "综合", "练习"],
+      "genericTerms": ["学习", "课程", "教程", "入门", "基础", "知识", "知识点", "内容", "方法", "阶段", "资源", "视频", "公开课", "高等数学", "高数"],
+      "coverageGroups": [],
+      "conflictGroups": [],
+      "resourceMatch": {
+        "minCoreTokenHits": 1,
+        "allowTopicFallbackWhenNodeWeak": true
+      }
+    }
+  ]
+}

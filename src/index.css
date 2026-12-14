@@ -1,0 +1,120 @@
+:root {
+  --primary: #5B6ABF;
+  --primary-light: #7B8AD9;
+  --primary-dark: #3D4A8F;
+  --secondary: #6DBF8E;
+  --secondary-light: #8ED4A8;
+  --accent: #E8B730;
+  --accent-light: #F2D06B;
+  --neutral-bg: #F5F3F7;
+  --neutral-100: #EDEBF0;
+  --neutral-200: #DFDCE5;
+  --neutral-300: #C5C1CE;
+  --neutral-400: #9E98A8;
+  --neutral-500: #6B6578;
+  --neutral-600: #4E4958;
+  --neutral-700: #383440;
+  --neutral-800: #211E28;
+  --neutral-900: #131118;
+  --white: #FFFFFF;
+  --error: #E0556A;
+  --shadow-sm: 0 1px 2px 0 rgba(91, 106, 191, 0.08);
+  --shadow-md: 0 4px 6px -1px rgba(91, 106, 191, 0.12);
+  --shadow-lg: 0 10px 15px -3px rgba(91, 106, 191, 0.15);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  background-color: var(--neutral-bg);
+  color: var(--neutral-800);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  background-color: var(--neutral-bg);
+  position: relative;
+  overflow: hidden;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { 
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 底部面板专用：动画同时保留水平居中，避免 slideUp 覆盖 translateX(-50%) 造成横向跳动。 */
+@keyframes slideUpCentered {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 20px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-4px); }
+  40%, 80% { transform: translateX(4px); }
+}
+
+@keyframes unlock {
+  0% { 
+    background-color: var(--neutral-300);
+    transform: scale(1);
+  }
+  50% { 
+    transform: scale(1.02);
+  }
+  100% { 
+    background-color: var(--primary);
+    transform: scale(1);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
