@@ -65,7 +65,7 @@ public class GlobalExceptionHandler {
 
   @ExceptionHandler(Exception.class)
   ResponseEntity<ApiResponse<Void>> generic(Exception exception) {
-    log.error("Unhandled API exception", exception);
+    log.error("Unhandled API exception: {}", exception.getClass().getSimpleName());
     return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
         .body(ApiResponse.fail("Server error. Please try again later."));
   }

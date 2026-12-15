@@ -118,7 +118,7 @@ public class ResourceRelevanceService {
           topic, nodeTitle, nodeDescription, resolvedScope, candidateTitle,
           candidateDescription, platform, modelCaller);
     } catch (Exception exception) {
-      log.warn("resource relevance check failed for node [{}]; rejecting candidate", nodeTitle, exception);
+      log.warn("Resource relevance check failed ({}), rejecting candidate", exception.getClass().getSimpleName());
       verdict = false;
     }
     jobCache.put(cacheKey, verdict);

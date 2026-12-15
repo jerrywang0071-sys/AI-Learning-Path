@@ -1,6 +1,7 @@
 package com.knowledgepath.api.security;
 
 import com.knowledgepath.api.user.User;
+import com.knowledgepath.api.logging.OperationAudit;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -37,6 +38,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         UsernamePasswordAuthenticationToken authentication =
             new UsernamePasswordAuthenticationToken(user, null, user.getAuthorities());
         authentication.setDetails(access.sessionId());
+        OperationAudit.authenticated(request, user.getId());
         SecurityContextHolder.getContext().setAuthentication(authentication);
       }
     } catch (AuthenticationException ignored) {

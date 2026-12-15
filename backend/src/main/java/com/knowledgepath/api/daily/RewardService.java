@@ -4,6 +4,7 @@ import com.knowledgepath.api.common.BadRequestException;
 import com.knowledgepath.api.common.NotFoundException;
 import com.knowledgepath.api.daily.DailyLearningDtos.DailyRecordResponse;
 import com.knowledgepath.api.daily.DailyLearningDtos.PomodoroCommand;
+import com.knowledgepath.api.logging.OperationAudit;
 import com.knowledgepath.api.user.User;
 import com.knowledgepath.api.user.UserAppState;
 import com.knowledgepath.api.user.UserAppStateRepository;
@@ -107,6 +108,7 @@ public class RewardService {
         .orElseGet(() -> new DailyLearningRecord(user, now.toLocalDate()));
     record.recordEvent(nodes, pomodoros, delta);
     records.save(record);
+    OperationAudit.reward(key, delta, account.coins());
   }
 
   private DailyRecordResponse snapshot(User user, RewardAccount account) {

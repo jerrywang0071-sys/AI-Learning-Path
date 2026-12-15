@@ -8,6 +8,7 @@ import com.knowledgepath.api.common.NotFoundException;
 import com.knowledgepath.api.config.AppProperties;
 import com.knowledgepath.api.learning.AssessmentContext;
 import com.knowledgepath.api.learning.ReviewReceipt;
+import com.knowledgepath.api.logging.OperationAudit;
 import com.knowledgepath.api.quality.MathCourseScope;
 import com.knowledgepath.api.quality.ResourceMatchService;
 import com.knowledgepath.api.quiz.FactAssertionValidator;
@@ -52,6 +53,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class AiGatewayService {
   private static final Logger log = LoggerFactory.getLogger(AiGatewayService.class);
   private static final Duration AI_REQUEST_TIMEOUT = Duration.ofMinutes(30);
+  private static final String CANCELLED_MESSAGE = "用户已取消该任务。";
 
   private final AiJobRepository jobRepository;
   private final AiJobDispatcher jobDispatcher;
@@ -130,7 +132,7 @@ public class AiGatewayService {
     AiJob job = jobRepository.save(new AiJob(user, "learning_path", provider, model, prompt, toJson(input)));
     job.initialize(AiJobPhase.SCOPE_DEFINITION, 0, "正在锁定学习路径范围。", toJson(scopeProfile));
     jobRepository.save(job);
-    jobDispatcher.dispatch(job.getId(), () -> processJob(job.getId()));
+    dispatchJob(user.getId(), job.getId(), job.getType());
     return response(job);
   }
 
@@ -247,7 +249,7 @@ public class AiGatewayService {
     AiJob job = jobRepository.save(new AiJob(user, "quiz", provider, model, prompt, toJson(input)));
     job.initialize(AiJobPhase.QUIZ_GENERATION, 0, "等待生成测验。", null);
     jobRepository.save(job);
-    jobDispatcher.dispatch(job.getId(), () -> processJob(job.getId()));
+    dispatchJob(user.getId(), job.getId(), job.getType());
     return response(job);
   }
 
@@ -296,7 +298,7 @@ public class AiGatewayService {
         resolvedProfile, goalFromInput(input));
     job.resumeAfterClarification(prompt, toJson(input), toJson(resolvedProfile));
     jobRepository.save(job);
-    jobDispatcher.dispatch(job.getId(), () -> processJob(job.getId()));
+    dispatchJob(user.getId(), job.getId(), job.getType());
     return response(job);
   }
 
@@ -337,7 +339,7 @@ public class AiGatewayService {
     if (status != AiJobStatus.PENDING && status != AiJobStatus.RUNNING && status != AiJobStatus.NEEDS_INPUT) {
       throw new BadRequestException("AI job is not cancellable in status " + status);
     }
-    job.markCancelled("用户已取消该任务。");
+    job.markCancelled(CANCELLED_MESSAGE);
     jobRepository.save(job);
     return response(job);
   }
@@ -364,15 +366,38 @@ public class AiGatewayService {
       if (exception instanceof BadRequestException badRequest) {
         throw badRequest;
       }
-      log.warn("one-shot chat completion failed", exception);
+      log.warn("one-shot chat completion failed ({})", exception.getClass().getSimpleName());
       throw new BadRequestException("AI 模型调用失败，请稍后重试");
     }
   }
 
-  public void processJob(String jobId) {
+  private void dispatchJob(Long userId, String jobId, String jobType) {
+    String requestId = OperationAudit.currentRequestId();
+    jobDispatcher.dispatch(jobId, () -> {
+      long started = System.nanoTime();
+      String status = "FAILED";
+      Map<String, Object> data = new LinkedHashMap<>();
+      data.put("jobId", jobId);
+      data.put("jobType", jobType);
+      try {
+        AiJob outcome = processJob(jobId);
+        if (outcome != null) {
+          if (outcome.getPhase() != null) data.put("phase", outcome.getPhase().name());
+          // Cancellation is persisted as FAILED, but the audit distinguishes the user's action.
+          status = outcome.getStatus() == AiJobStatus.FAILED && CANCELLED_MESSAGE.equals(outcome.getErrorMessage())
+              ? "CANCELLED" : outcome.getStatus().name();
+        }
+      } finally {
+        OperationAudit.background(requestId, userId, "AI_JOB", status, data,
+            TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - started));
+      }
+    });
+  }
+
+  private AiJob processJob(String jobId) {
     AiJob job = jobRepository.findWithUserById(jobId).orElseThrow(() -> new NotFoundException("AI job not found"));
     if (job.getStatus() != AiJobStatus.PENDING) {
-      return;
+      return job;
     }
     AiJobPhase initialPhase = "learning_path".equals(job.getType())
         ? AiJobPhase.SCOPE_DEFINITION
@@ -383,7 +408,7 @@ public class AiGatewayService {
           : "正在生成测验。");
     } catch (IllegalStateException cancelledConcurrently) {
       // 任务在启动瞬间被取消，丢弃本次执行。
-      return;
+      return job;
     }
     jobRepository.save(job);
 
@@ -406,20 +431,22 @@ public class AiGatewayService {
       if (latest == null || latest.getStatus() != AiJobStatus.RUNNING) {
         // 任务在模型调用期间被取消或已终态，丢弃迟到结果，避免覆盖取消状态。
         log.info("AI job {} is no longer running; discarding late result", jobId);
-        return;
+        return latest;
       }
       latest.markSucceeded(objectMapper.writeValueAsString(result));
       jobRepository.save(latest);
       if ("quiz".equals(latest.getType())) {
         registerQuizBatch(latest, jobId);
       }
+      return latest;
     } catch (Exception exception) {
-      log.warn("AI job {} failed during {}", jobId, job.getType(), exception);
+      log.warn("AI job {} failed during {} ({})", jobId, job.getType(), exception.getClass().getSimpleName());
       AiJob latest = jobRepository.findWithUserById(jobId).orElse(job);
       if (latest.getStatus() == AiJobStatus.PENDING || latest.getStatus() == AiJobStatus.RUNNING) {
         latest.markFailed(safeJobErrorMessage(exception));
         jobRepository.save(latest);
       }
+      return latest;
     }
   }
 
@@ -433,7 +460,7 @@ public class AiGatewayService {
           integerInput(resultInput, "batchRound"),
           quiz);
     } catch (Exception registerError) {
-      log.warn("quiz question registration failed for job {}", jobId, registerError);
+      log.warn("quiz question registration failed for job {} ({})", jobId, registerError.getClass().getSimpleName());
     }
   }
 
@@ -1247,7 +1274,7 @@ public class AiGatewayService {
       try {
         return objectMapper.convertValue(map, AiDtos.ScopeProfile.class);
       } catch (Exception exception) {
-        log.warn("scopeProfile 解析失败，范围锁定将失效：{}", raw, exception);
+        log.warn("scopeProfile 解析失败，范围锁定将失效 ({})", exception.getClass().getSimpleName());
         return null;
       }
     }

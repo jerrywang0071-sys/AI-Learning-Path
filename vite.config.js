@@ -51,6 +51,10 @@ export default defineConfig({
   ],
   server: {
     host: '127.0.0.1',
+    fs: {
+      // Retain the built-in exclusions and keep backend logs and archives outside dev-server access.
+      deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/Log/**', '**/*.log', '**/*.log.*']
+    },
     proxy: {
       '/api': {
         target: 'http://localhost:8080',
